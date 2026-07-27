@@ -24,7 +24,7 @@ export function BBBBadge({ size = 96, className }: Props) {
         y="30"
         textAnchor="middle"
         fill="#FAF7F2"
-        fontFamily="Georgia, serif"
+        fontFamily="var(--font-manrope), system-ui, sans-serif"
         fontSize="22"
         fontWeight="700"
       >
@@ -35,7 +35,7 @@ export function BBBBadge({ size = 96, className }: Props) {
         y="52"
         textAnchor="middle"
         fill="#B08D57"
-        fontFamily="Inter, sans-serif"
+        fontFamily="var(--font-geist), system-ui, sans-serif"
         fontSize="9"
         letterSpacing="2"
       >
@@ -46,7 +46,7 @@ export function BBBBadge({ size = 96, className }: Props) {
         y="66"
         textAnchor="middle"
         fill="#FAF7F2"
-        fontFamily="Inter, sans-serif"
+        fontFamily="var(--font-geist), system-ui, sans-serif"
         fontSize="8"
         letterSpacing="1.5"
       >
@@ -72,7 +72,7 @@ export function NAHBBadge({ size = 96, className }: Props) {
         y="34"
         textAnchor="middle"
         fill="#FAF7F2"
-        fontFamily="Georgia, serif"
+        fontFamily="var(--font-manrope), system-ui, sans-serif"
         fontSize="26"
         fontWeight="700"
       >
@@ -83,7 +83,7 @@ export function NAHBBadge({ size = 96, className }: Props) {
         y="56"
         textAnchor="middle"
         fill="#B08D57"
-        fontFamily="Inter, sans-serif"
+        fontFamily="var(--font-geist), system-ui, sans-serif"
         fontSize="8"
         letterSpacing="2"
       >
@@ -109,7 +109,7 @@ export function TABadge({ size = 96, className }: Props) {
         y="26"
         textAnchor="middle"
         fill="#FAF7F2"
-        fontFamily="Georgia, serif"
+        fontFamily="var(--font-manrope), system-ui, sans-serif"
         fontSize="14"
         fontWeight="700"
       >
@@ -120,7 +120,7 @@ export function TABadge({ size = 96, className }: Props) {
         y="48"
         textAnchor="middle"
         fill="#FAF7F2"
-        fontFamily="Georgia, serif"
+        fontFamily="var(--font-manrope), system-ui, sans-serif"
         fontSize="18"
         fontWeight="700"
       >
@@ -131,7 +131,7 @@ export function TABadge({ size = 96, className }: Props) {
         y="66"
         textAnchor="middle"
         fill="#B08D57"
-        fontFamily="Inter, sans-serif"
+        fontFamily="var(--font-geist), system-ui, sans-serif"
         fontSize="8"
         letterSpacing="2"
       >
@@ -157,7 +157,7 @@ export function CBHBABadge({ size = 96, className }: Props) {
         y="22"
         textAnchor="middle"
         fill="#FAF7F2"
-        fontFamily="Georgia, serif"
+        fontFamily="var(--font-manrope), system-ui, sans-serif"
         fontSize="14"
         fontWeight="700"
       >
@@ -168,7 +168,7 @@ export function CBHBABadge({ size = 96, className }: Props) {
         y="40"
         textAnchor="middle"
         fill="#FAF7F2"
-        fontFamily="Georgia, serif"
+        fontFamily="var(--font-manrope), system-ui, sans-serif"
         fontSize="11"
         fontWeight="700"
       >
@@ -179,7 +179,7 @@ export function CBHBABadge({ size = 96, className }: Props) {
         y="62"
         textAnchor="middle"
         fill="#B08D57"
-        fontFamily="Inter, sans-serif"
+        fontFamily="var(--font-geist), system-ui, sans-serif"
         fontSize="8"
         letterSpacing="2"
       >

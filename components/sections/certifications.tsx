@@ -4,13 +4,8 @@ import {
   TABadge,
   CBHBABadge,
 } from "@/components/landmarks/badges";
+import { site } from "@/lib/content/site";
 
-/**
- * Certifications & Trust strip. Mirrors the four footer badges at
- * varying sizes (BBB larger than the others) so the footer feels
- * like a continuation rather than a separate idea. Trust statement
- * left-aligned (NOT centered).
- */
 export function CertificationsSection() {
   return (
     <section
@@ -27,18 +22,17 @@ export function CertificationsSection() {
               id="trust-heading"
               className="mt-3 font-display text-3xl md:text-4xl text-[var(--color-primary)] leading-tight"
             >
-              Four memberships. One standard of work.
+              Memberships that match our standard of work.
             </h2>
             <p className="mt-4 max-w-xl text-[var(--color-ink)]/75">
-              Ocean Glory Homes is BBB-accredited, an NAHB member, and a
-              member of both the Texas Association of Builders and the
-              Coastal Bend Home Builders Association. These aren&rsquo;t
-              decals &mdash; they require continuing education, code
-              compliance, and a peer-reviewed complaint record.
+              We&rsquo;re proud members of the{" "}
+              {site.associations.slice(0, 3).join(", ")}, and carry an{" "}
+              {site.associations[3]}. These aren&rsquo;t decals — they require
+              continuing education, code compliance, and a peer-reviewed
+              complaint record.
             </p>
             <p className="mt-3 text-sm text-[var(--color-driftwood)]">
-              Licensed Texas Builder · Windstorm-certified · Insured &
-              bonded
+              Fully insured local builder · Serving {site.serviceLine}
             </p>
           </div>
 
@@ -46,7 +40,6 @@ export function CertificationsSection() {
             className="md:col-span-5 flex items-end justify-start gap-3 md:gap-4 md:justify-end"
             aria-label="Builder association badges"
           >
-            {/* Varying sizes — BBB largest, others stepped down */}
             <div className="flex flex-col items-center gap-2">
               <BBBBadge size={48} className="h-24 w-auto" />
               <span className="text-[10px] uppercase tracking-[0.22em] text-[var(--color-driftwood)]">

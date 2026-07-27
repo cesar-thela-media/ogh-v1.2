@@ -38,3 +38,10 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 .qa-screens/
+
+.playwright-mcp/
+*.png
+!public/**/*.png
+!public/**/*.jpg
+!public/**/*.webp
+

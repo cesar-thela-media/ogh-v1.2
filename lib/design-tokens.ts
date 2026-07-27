@@ -22,8 +22,8 @@ export const brand = {
     ink: "#0E1116", // near-black body text
   },
   fonts: {
-    display: "var(--font-display)", // Playfair Display
-    body: "var(--font-body)", // Inter
+    display: "var(--font-display)", // Manrope (headings)
+    body: "var(--font-body)", // Geist (body + UI)
   },
 } as const;
 

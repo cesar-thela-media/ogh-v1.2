@@ -2,14 +2,15 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { site } from "@/lib/content/site";
 
 const NAV_LINKS = [
-  { href: "/homes", label: "Homes" },
-  { href: "/lots", label: "Lots" },
-  { href: "/neighborhoods", label: "Neighborhoods" },
   { href: "/for-sale", label: "For Sale" },
+  { href: "/lots", label: "Lots" },
   { href: "/recently-sold", label: "Recently Sold" },
+  { href: "/portfolio", label: "Portfolio" },
   { href: "/about", label: "About" },
+  { href: "/reviews", label: "Reviews" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -57,11 +58,11 @@ export default function Navbar() {
         >
           <WaveMark />
           <span className="text-[var(--color-secondary)] group-hover:text-[var(--color-accent)] transition-colors">
-            Ocean Glory Homes
+            {site.name}
           </span>
         </Link>
 
-        <div className="hidden lg:flex flex-1 items-center justify-end gap-7">
+        <div className="hidden lg:flex flex-1 items-center justify-end gap-6 xl:gap-7">
           {NAV_LINKS.map((link) => (
             <Link
               key={link.href}
@@ -71,7 +72,10 @@ export default function Navbar() {
               {link.label}
             </Link>
           ))}
-          <span aria-hidden="true" className="h-5 w-px bg-[var(--color-secondary)]/30" />
+          <span
+            aria-hidden="true"
+            className="h-5 w-px bg-[var(--color-secondary)]/30"
+          />
           <Link
             href="/es"
             className="text-sm uppercase tracking-[0.18em] text-[var(--color-accent)] hover:text-[var(--color-secondary)] transition-colors"
@@ -114,7 +118,7 @@ export default function Navbar() {
       </nav>
 
       {open ? (
-        <div className="lg:hidden fixed inset-0 z-50 bg-[var(--color-primary)] text-[var(--color-secondary)] pt-20 px-6 pb-10 flex flex-col">
+        <div className="lg:hidden fixed inset-0 z-50 bg-[var(--color-primary)] text-[var(--color-secondary)] pt-20 px-6 pb-10 flex flex-col overflow-y-auto">
           <button
             type="button"
             aria-label="Close menu"
@@ -155,13 +159,22 @@ export default function Navbar() {
                 Español
               </Link>
             </li>
+            <li>
+              <Link
+                href="/community"
+                onClick={() => setOpen(false)}
+                className="block font-display text-2xl text-[var(--color-secondary)]/80 hover:text-[var(--color-accent)]"
+              >
+                Community
+              </Link>
+            </li>
           </ul>
           <div className="mt-auto pt-10 border-t border-[var(--color-secondary)]/20">
             <a
-              href="tel:+13617658888"
+              href={site.phoneHref}
               className="block font-display text-2xl text-[var(--color-secondary)] hover:text-[var(--color-accent)] transition-colors"
             >
-              (361) 765-8888
+              {site.phone}
             </a>
             <p className="mt-2 text-sm tracking-[0.18em] uppercase text-[var(--color-secondary)]/60">
               Call for a consultation

@@ -20,7 +20,7 @@ Coastal home builder marketing site. Multi-page Next.js 15 (App Router) + React 
 
 ## Brand
 
-Two-font system (Playfair Display + Inter) wired through `next/font` and exposed as `--font-display` / `--font-body` CSS variables. Brand palette tokens live in `lib/design-tokens.ts` and `app/globals.css`:
+Two-font system (Manrope headings + Geist body/UI) wired through `next/font/google` and exposed as `--font-display` / `--font-body` CSS variables. Brand palette tokens live in `lib/design-tokens.ts` and `app/globals.css`:
 
 - `--color-primary` deep navy
 - `--color-secondary` warm off-white

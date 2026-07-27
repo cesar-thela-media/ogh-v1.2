@@ -8,6 +8,7 @@ type Payload = {
   email?: string;
   phone?: string;
   message?: string;
+  source?: string;
 };
 
 const REQUIRED = ["name", "email", "message"] as const;

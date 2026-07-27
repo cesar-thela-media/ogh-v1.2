@@ -5,14 +5,17 @@ import {
   TABadge,
   CBHBABadge,
 } from "@/components/landmarks/badges";
+import { site } from "@/lib/content/site";
 
 const SITEMAP_LINKS = [
-  { href: "/homes", label: "Homes" },
-  { href: "/lots", label: "Lots" },
-  { href: "/neighborhoods", label: "Neighborhoods" },
   { href: "/for-sale", label: "For Sale" },
+  { href: "/lots", label: "Lots" },
   { href: "/recently-sold", label: "Recently Sold" },
+  { href: "/portfolio", label: "Portfolio" },
+  { href: "/homes", label: "All Homes" },
   { href: "/about", label: "About" },
+  { href: "/reviews", label: "Reviews" },
+  { href: "/community", label: "Community" },
   { href: "/contact", label: "Contact" },
   { href: "/es", label: "Español" },
 ];
@@ -32,20 +35,39 @@ export default function Footer() {
         <div className="grid gap-12 md:grid-cols-3">
           <div>
             <p className="font-display text-2xl text-[var(--color-secondary)]">
-              Ocean Glory Homes
+              {site.name}
             </p>
             <p className="mt-2 max-w-sm text-sm text-[var(--color-secondary)]/75">
-              Custom homes on the Texas coast. Built with craft, served with care.
+              Locally owned custom home builder. Homes worthy of your dreams —
+              across the Texas Coastal Bend.
             </p>
             <a
-              href="tel:+13617658888"
+              href={site.phoneHref}
               className="mt-6 inline-block font-display text-xl text-[var(--color-accent)] hover:text-[var(--color-secondary)] transition-colors"
             >
-              (361) 765-8888
+              {site.phone}
             </a>
             <p className="mt-4 text-xs uppercase tracking-[0.22em] text-[var(--color-secondary)]/55">
-              Serving Corpus Christi · Rockport · Portland, TX
+              Serving {site.serviceLine}
             </p>
+            <div className="mt-6 flex gap-4 text-sm">
+              <a
+                href={site.social.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[var(--color-secondary)]/70 hover:text-[var(--color-accent)] transition-colors"
+              >
+                Facebook
+              </a>
+              <a
+                href={site.social.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[var(--color-secondary)]/70 hover:text-[var(--color-accent)] transition-colors"
+              >
+                Instagram
+              </a>
+            </div>
           </div>
 
           <div>
@@ -81,17 +103,19 @@ export default function Footer() {
               ))}
             </ul>
             <p className="mt-4 text-xs text-[var(--color-secondary)]/55">
-              Licensed Texas Builder
+              Licensed Texas Builder · A+ BBB
             </p>
           </div>
         </div>
 
         <div className="mt-12 border-t border-[var(--color-secondary)]/15 pt-6 flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
           <p className="text-xs text-[var(--color-secondary)]/55">
-            © {year} Ocean Glory Homes. All rights reserved.
+            © {year} {site.name}. All rights reserved.
           </p>
           <p className="text-xs text-[var(--color-secondary)]/55">
-            Built on the Texas Gulf Coast.
+            <Link href="/es" className="hover:text-[var(--color-accent)]">
+              ¿Hablas español? Visítanos aquí.
+            </Link>
           </p>
         </div>
       </div>

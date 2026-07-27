@@ -13,9 +13,10 @@
   --color-ocean: #2C5F7C;
   --color-ink: #0E1116;
 
-  /* Typography — Playfair Display + Inter via next/font */
-  --font-display: var(--font-playfair), Georgia, "Times New Roman", serif;
-  --font-body: var(--font-inter), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* Typography — Manrope (headings) + Geist (body/UI) via next/font */
+  --font-display: var(--font-manrope), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: var(--font-geist), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: var(--font-geist), system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 @theme inline {
@@ -32,6 +33,7 @@
 
   --font-display: var(--font-display);
   --font-body: var(--font-body);
+  --font-sans: var(--font-sans);
 }
 
 html,
@@ -46,5 +48,5 @@ h2,
 h3,
 .font-display {
   font-family: var(--font-display);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
 }

@@ -1,27 +1,27 @@
 import type { Metadata } from "next";
-import { Inter, Playfair_Display } from "next/font/google";
+import { Geist, Manrope } from "next/font/google";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import "./globals.css";
 
-const inter = Inter({
+const geist = Geist({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-inter",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-geist",
   display: "swap",
 });
 
-const playfair = Playfair_Display({
+const manrope = Manrope({
   subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-playfair",
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-manrope",
   display: "swap",
 });
 
 export const metadata: Metadata = {
   title: "Ocean Glory Homes",
   description:
-    "Coastal home builder on the Texas Gulf Coast. Browse available homes, lots, and neighborhoods.",
+    "Family-owned custom home builder serving Corpus Christi, Rockport, and Portland, Texas. Homes worthy of your dreams — new construction, lots, and full custom builds.",
 };
 
 export default function RootLayout({
@@ -30,8 +30,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${playfair.variable}`}>
-      <body className={inter.className}>
+    <html
+      lang="en"
+      className={`${geist.variable} ${manrope.variable}`}
+    >
+      <body className={geist.className}>
         <Navbar />
         {children}
         <Footer />

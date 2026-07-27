@@ -10,8 +10,9 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
+      {/* Bridge SQS black hero into brand sand sections */}
       <WaveDivider
-        className="text-[var(--color-sand-warm)] bg-[var(--color-secondary)]"
+        className="text-[var(--color-sand-warm)] bg-black"
         fill="currentColor"
       />
       <FeaturedListingsSection />
