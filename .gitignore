@@ -44,6 +44,8 @@ next-env.d.ts
 !public/**/*.png
 !public/**/*.jpg
 !public/**/*.webp
+!app/icon.png
+!app/apple-icon.png
 
 
 # local junk
