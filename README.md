@@ -1,32 +1,26 @@
 # Ocean Glory Homes
 
-Coastal home builder marketing site. Multi-page Next.js 15 (App Router) + React 19 + Tailwind v4.
+Coastal custom home builder site — Next.js 15 App Router, real OGH content & photography.
 
-## Slice status
+## Stack (purpose)
 
-- **Slice 1 (this):** Scaffold + brand tokens. Build is green. No content yet.
-- Slice 2: API routes (`/api/health`, `/api/submit`).
-- Slice 3: Navbar, Footer, primary nav across all routes.
-- Slice 4+: Page content (home, homes, lots, neighborhoods, contact, etc.).
-
-## Stack
-
-- Bun 1.3.4 for install/build (`packageManager` + lockfile)
-- Node 20 for run target (`node server.js`)
-- Next.js 15 (App Router, React 19)
-- Tailwind v4 via `@tailwindcss/postcss`
-- TypeScript strict
-- Deployed on Vercel (primary) or Railway via the in-repo multi-stage Dockerfile
+| Piece | Purpose |
+|-------|---------|
+| **Bun 1.3.4** | Install + production **build** (`bun run build`) |
+| **Node 20** | Production **runtime** (`node server.js` in Docker) |
+| **Docker multi-stage** | Bun builder → slim Node runner |
+| **Railway** | Deploy from Dockerfile; healthcheck **`GET /api/health`** |
+| **Next.js 15 / React 19 / TypeScript** | App + UI |
+| **Tailwind CSS v4** | Brand tokens + utilities |
+| **GSAP + @gsap/react** | Homepage section fade reveals |
+| **Sentry** | Optional error monitoring when DSN env is set (no-op otherwise) |
+| **`/api/submit`** | Contact/ES forms → webhooks by `formType` |
 
 ## Brand
 
-Two-font system (Manrope headings + Geist body/UI) wired through `next/font/google` and exposed as `--font-display` / `--font-body` CSS variables. Brand palette tokens live in `lib/design-tokens.ts` and `app/globals.css`:
-
-- `--color-primary` deep navy
-- `--color-secondary` warm off-white
-- `--color-accent` brass / muted gold
-- `--color-sand-50/100/200` sand neutrals
-- `--color-ink` near-black text
+- **Primary** `#0E2A47` · **Secondary** `#FAF7F2` · **Accent** `#B08D57`
+- **Display:** Source Serif 4 Medium · **Body:** Manrope Regular
+- **Logo:** `public/ogh-logo.png`
 
 ## Develop
 
@@ -35,31 +29,52 @@ bun install
 bun run dev
 ```
 
-## Build
+## Build & test
 
 ```sh
-bun run build
+bun run media:manifest   # rebuild public/homes/manifest.json from disk
+bun test                 # unit tests (media paths, health, submit mock)
+bun run build            # prebuild regenerates media manifest
 bun run start
 ```
 
-## Lint
+## Cache listing photos (Playwright)
+
+Remote OGH CDN is often captcha-gated. After a browser can load the site:
 
 ```sh
-bun run lint
+bun run media:cache-homes
 ```
 
-## Deploy
+Saves `public/homes/{slug}.jpg` and refreshes the manifest.
 
-- Vercel: connect the repo, set env from `.env.example`. (Slice 3 wires this up.)
-- Railway: `railway up` reads `railway.json` and the `Dockerfile`. Healthcheck probes `/api/health` (added in Slice 2).
+## Forms / webhooks
+
+`POST /api/submit` body: `name`, `email`, `message` (required), optional `phone`, `source`, `formType`.
+
+| formType | Env |
+|----------|-----|
+| contact | `WEBHOOK_URL_CONTACT` |
+| schedule | `WEBHOOK_URL_SCHEDULE` |
+| newsletter | `WEBHOOK_URL_NEWSLETTER` |
+| tour | `WEBHOOK_URL_TOUR` |
+
+If no URL is set, the API returns `{ ok: true, mock: true }` and logs `[WEBHOOK_MOCK]`.
+
+## Sentry
+
+Leave `SENTRY_DSN` / `NEXT_PUBLIC_SENTRY_DSN` empty until production. SDK initializes only when DSN is present.
+
+## Docker / Railway
+
+```sh
+docker build -t ogh .
+docker run --rm -p 3000:3000 ogh
+curl -s http://localhost:3000/api/health
+```
+
+`railway.json` healthcheck path: `/api/health`.
 
 ## Environment
 
-Copy `.env.example` to `.env.local` and fill in values when ready:
-
-```
-WEBHOOK_URL_CONTACT=
-WEBHOOK_HMAC_SECRET=
-SENTRY_DSN=
-NEXT_PUBLIC_SENTRY_DSN=
-```
+Copy `.env.example` → `.env` and fill when ready. Never commit secrets.

@@ -1,6 +1,9 @@
 /**
- * Site-wide copy and facts derived from oceangloryhomes.com
+ * Site-wide copy and facts derived from oceangloryhomes.com.
+ * Marketing copy is compressed; meaning matches live content.
  */
+
+import { liveHomeCopy } from "./live-pages";
 
 export const site = {
   name: "Ocean Glory Homes",
@@ -13,6 +16,7 @@ export const site = {
   social: {
     facebook: "https://www.facebook.com/oceangloryhomes/",
     instagram: "https://www.instagram.com/oceanglory_homes/",
+    tiktok: "https://www.tiktok.com/@oceangloryhomes",
   },
   associations: [
     "Texas Association of Builders",
@@ -20,79 +24,75 @@ export const site = {
     "Coastal Bend Builders Association",
     "A+ BBB rating",
   ] as const,
-  baseUrl: "https://oceangloryhomes.vercel.app",
+  baseUrl:
+    process.env.NEXT_PUBLIC_SITE_URL || "https://oceangloryhomes.vercel.app",
 } as const;
 
 export const homeCopy = {
-  heroEyebrow: "Coastal Texas · Custom Home Builder",
-  heroTitle: "Homes worthy of your dreams",
-  heroBody:
-    "We recognize that buying or building a new home is one of the most important decisions that you will ever make. That's why at Ocean Glory Homes we work closely with our clients throughout the process to ensure that your home suits your needs and your dreams. We'll start with a floor plan that is tailored for your family. While overseeing the entire construction process we'll maintain frequent communication with you ensuring your home is built to your specifications.",
-  heroService:
-    "We serve homebuyers and custom home clients throughout Corpus Christi, Rockport, and Portland, Texas — and we'd love to build your next chapter.",
-  integrityTitle: "Building with integrity",
-  integrityBody:
-    "We know trust is earned — not assumed. That's why Ocean Glory Homes operates with complete transparency on costs, timelines, and construction quality. Our clients always know where their project stands, because frequent communication isn't an afterthought for us — it's how we build.",
-  integrityCreds:
-    "We're proud members of the Texas Association of Builders, NAHB, the Coastal Bend Builders Association, and carry an A+ BBB rating.",
-  customTitle: "Custom homes | We can build on your lot",
-  customBody:
-    "Whether you have your own lot or are looking for the perfect place for your new home, Ocean Glory Homes would love the opportunity to work with you. We're a locally owned custom home builder based in Corpus Christi and Rockport, TX. To get started and break ground on your custom home, contact us today!",
-  customNote:
-    "Our unsurpassed attention to detail and quality ensures homeowner satisfaction for years to come.",
+  heroEyebrow: "Corpus Christi · Rockport · Portland",
+  heroTitle: liveHomeCopy.heroTitle,
+  heroBody: liveHomeCopy.heroBody,
+  heroService: liveHomeCopy.heroService,
+  integrityTitle: liveHomeCopy.integrityTitle,
+  integrityBody: liveHomeCopy.integrityBody,
+  integrityCreds: liveHomeCopy.integrityCreds,
+  customTitle: liveHomeCopy.customTitle,
+  customBody: liveHomeCopy.customBody,
+  customNote: liveHomeCopy.customNote,
   coastalTitle: "Coastal Bend living",
   coastalBody:
-    "Long pier sunrises, an oyster bar by lunch, a porch by sundown. Build where the rest of the year feels like vacation — with a builder who lives here too.",
+    "Locally owned custom home builder serving families who buy and build across the Coastal Bend.",
   ctaCall: "Call Us Today",
 } as const;
 
+/** About - aligned with live /custom-home-builder/ and home messaging */
 export const aboutCopy = {
   title: "A truly custom home builder",
   intro: [
-    "Ocean Glory Homes is a family-owned custom home builder serving Corpus Christi, Rockport, and Portland, Texas. Since our founding, we've built hundreds of custom homes throughout the Coastal Bend — each one designed around the family who lives in it, not a cookie-cutter floor plan.",
-    "We believe a custom home should be exactly that: yours. From the first conversation about your floor plan to the moment you turn the key on closing day, our team partners with you at every step. You choose the layout, the finishes, the details — we handle everything else with the craftsmanship and transparency you deserve.",
+    "Ocean Glory Homes is a locally owned custom home builder based in Corpus Christi and Rockport, Texas. Every home is built around the family who will live there - not a one-size-fits-all plan.",
+    "From first conversation through construction and after closing, we focus on quality materials, skilled trades, and clear communication.",
   ],
-  qualityLine: "Quality and creativity go into every custom home we build.",
-  lotTitle: "We build on your lot — or ours",
+  qualityLine: "Quality and creativity in every home we build.",
+  lotTitle: "We can build on your lot",
   lotBody:
-    "Already own land in Corpus Christi, Rockport, or Portland? We'll build there. Don't have a lot yet? Browse our available lots in some of the most desirable neighborhoods along the Coastal Bend — including Rockport Country Club, Southwind Harbor, and more. Whether you're starting with a blank piece of land or a napkin sketch of your dream home, we'll meet you where you are.",
+    "Build on property you already own, or choose a lot in communities we know well - including Rockport Country Club, Southwind Harbor, and more. Many options from start to finish.",
   qualityTitle: "Quality and affordability",
   qualityBody:
-    "We believe quality craftsmanship and affordability CAN go together. Working with the finest specialists in each trade, our team displays professionalism while keeping projects in scope and on time. The result is a custom home your family will enjoy today and for years to come.",
+    "We believe quality craftsmanship and affordability can go together. Working with strong trade partners, we keep projects on scope and on time so your family gets a custom home to enjoy for years.",
   satisfactionTitle: "Committed to your satisfaction",
   satisfactionBody:
-    "There are many home builders to choose from, but we believe you won't find a builder who cares about your ongoing satisfaction as much as Ocean Glory Homes. Visit our portfolio of custom designed homes which demonstrates the attention to detail that goes into each and every home we build.",
-  readyTitle: "Ready to build your custom home?",
+    "Many builders to choose from - few care about long-term satisfaction the way we do. Visit our portfolio to see the attention to detail in every Ocean Glory home.",
+  readyTitle: "Ready to get started?",
   readyBody:
-    "Whether you're ready to break ground or just starting to explore the idea, we'd love to talk. There's no pressure — just an honest conversation about what's possible for your family and your budget.",
+    "Call (361) 765-8888 or send a message. Whether you have a lot, want a spec under construction, or are just exploring - we’d love to talk.",
 } as const;
 
 export const faqs = [
   {
     q: "Do you build custom homes on my existing lot?",
-    a: "Yes. We regularly build on customer-owned land throughout Corpus Christi, Rockport, Portland, and the greater Coastal Bend area. Contact us to discuss your lot and what's possible.",
+    a: "Yes. Whether you own property already or need a lot, we build custom homes for clients throughout Corpus Christi, Rockport, and Portland. Call (361) 765-8888 about your lot.",
   },
   {
-    q: "How long does it take to build a custom home?",
-    a: "Most custom homes take 6–12 months depending on size, complexity, and permitting. We give you a realistic timeline upfront and keep you informed throughout.",
+    q: "Do you only build custom homes, or can I buy a home for sale?",
+    a: "Both. We offer custom builds on your lot or ours, and we have new homes and specs for sale under construction. Browse For Sale, Available Lots, and Recently Sold.",
   },
   {
     q: "What areas do you build in?",
-    a: "We primarily build in Corpus Christi, Rockport, and Portland, Texas — but have built throughout the Coastal Bend. Contact us to discuss your specific location.",
+    a: "We serve homebuyers and custom home clients throughout Corpus Christi, Rockport, and Portland, Texas.",
   },
   {
     q: "Can I choose my own floor plan and finishes?",
-    a: "Absolutely — that's what makes us a true custom home builder. You work directly with our team to design the layout and select every finish, from countertops to door hardware.",
+    a: "Yes. True custom means your layout and finishes - from overall plan to the details - with our team guiding the process.",
   },
   {
-    q: "Are you insured?",
-    a: "Yes. Ocean Glory Homes is a fully insured local builder, an active member of the Coastal Bend Builders Association, NAHB, and the Texas Association of Builders, with an A+ BBB rating.",
+    q: "Why choose Ocean Glory Homes?",
+    a: "Transparency on costs, timelines, and quality; membership in TAB, NAHB, and the Coastal Bend Builders Association; and an A+ BBB rating. Local builder, local accountability.",
   },
 ] as const;
 
 export const contactCopy = {
   title: "We'd love to hear from you",
-  body: "You can call us at (361) 765-8888 or use the form below and one of our representatives will be in touch with you shortly.",
+  body: "Call (361) 765-8888 or use the form. One of our team will get back to you shortly.",
   fields: {
     name: "Your Name",
     email: "Your Email",
@@ -102,22 +102,23 @@ export const contactCopy = {
   },
 } as const;
 
+/** Spanish page - from live /constructor-de-casas-corpus-christi/ */
 export const esCopy = {
   title: "Un verdadero constructor de casa personalizado",
   intro:
-    "Ocean Glory Homes es un constructor de casas personalizado y de propiedad familiar ubicado en Corpus Christi, conocido por su calidad, artesanía y el más alto nivel de servicio al cliente. Creemos que nuestros hogares personalizados deben ser tan únicos como las familias que viven en ellos. Como especialista en diseño / construcción, cada hogar es el resultado de las preferencias y requisitos únicos del cliente. Nuestro proceso personalizado de diseño y construcción ha inspirado hogares del más alto calibre en las comunidades de todo Corpus Christi. Lo que encontrará en cada uno de nuestros hogares es un compromiso con la más alta calidad de los materiales y la artesanía. Donde otros constructores de casas personalizados recortan sus rincones, hacemos un esfuerzo adicional.",
+    "Constructor de casa: la calidad y la creatividad entran en cada hogar personalizado que construimos.",
   flexibilityTitle: "Flexibilidad",
   flexibilityBody:
-    "Construya en una propiedad que ya posee o elija seleccionar un lote de nuestra cartera de vecindarios deseables. Con Ocean Glory Homes tendrás muchas opciones desde el principio hasta el glorioso final.",
+    "Construya en una propiedad que ya posee o elija un lote de nuestra cartera de vecindarios deseables. Con Ocean Glory Homes tendrá muchas opciones desde el principio hasta el final.",
   qualityTitle: "Calidad y asequibilidad",
   qualityBody:
-    "Creemos que la artesanía de calidad y la asequibilidad pueden ir juntas. Trabajando con los mejores especialistas en cada oficio, nuestro equipo muestra profesionalidad a la vez que mantiene los proyectos en alcance y a tiempo. El resultado es un hogar personalizado que su familia disfrutará hoy y en los próximos años.",
+    "Creemos que la artesanía de calidad y la asequibilidad pueden ir juntas. Trabajando con especialistas en cada oficio, mantenemos los proyectos en alcance y a tiempo - un hogar que su familia disfrutará hoy y por años.",
   satisfactionTitle: "Comprometidos con su satisfacción",
   satisfactionBody:
-    "Hay muchos constructores de casas para elegir, pero creemos que no encontrará un constructor que se preocupe por su satisfacción continua tanto como Ocean Glory Homes. Visite nuestra cartera de casas diseñadas a medida que demuestra la atención al detalle que se incluye en cada una de las casas que construimos.",
+    "Hay muchos constructores, pero creemos que no encontrará uno que se preocupe por su satisfacción continua tanto como Ocean Glory Homes. Visite nuestra cartera de casas a medida.",
   speakSpanish: "Nosotros Hablamos Español",
   formIntro:
-    "Puede llamarnos al (361) 765-8888 o usar el formulario a continuación y uno de nuestros representantes se pondrá en contacto con usted en breve.",
+    "Puede llamarnos al (361) 765-8888 o usar el formulario y uno de nuestros representantes se pondrá en contacto con usted en breve.",
   fields: {
     name: "Tu nombre",
     email: "Tu correo electrónico",
@@ -127,20 +128,20 @@ export const esCopy = {
   },
 } as const;
 
+/** Community / Awards - from live /community/ */
 export const communityCopy = {
   title: "Rooted in the community",
   intro:
-    "We don't just build homes here — we live here too. Ocean Glory Homes is proud to be an active member of the Coastal Bend community.",
-  body:
-    "Ocean Glory Homes is proud to support the community and the following charitable organizations making a difference, reflecting our commitment to building more than just quality homes—we help strengthen the places our clients call home. As a trusted home builder serving Rockport and Portland, Texas, we believe thoughtful craftsmanship goes hand in hand with meaningful local involvement. By investing in organizations that uplift families and neighborhoods, Ocean Glory Homes continues to contribute to the long-term growth, stability, and character of the Coastal Bend communities we are honored to serve.",
+    "We don’t just build quality homes - we help strengthen the places our clients call home.",
+  body: "Ocean Glory Homes is proud to support charitable organizations making a difference across the Coastal Bend. As a trusted builder serving Rockport and Portland, Texas, we believe craftsmanship and local involvement go hand in hand.",
   awardsTitle: "Awards",
   awardsBody:
-    "Here are just some of the achievements for which Ocean Glory Homes has been recognized, reflecting our consistent commitment to excellence as a home builder in Rockport and Portland, Texas.",
+    "Recognition for consistent commitment to excellence as a home builder in Rockport and Portland, Texas.",
 } as const;
 
 export const portfolioCopy = {
   title: "Customized quality and creativity",
-  subtitle: "A part of every home we build",
+  subtitle: "In every home we build",
   categories: [
     "Exteriors",
     "Kitchens",
@@ -153,11 +154,20 @@ export const portfolioCopy = {
 } as const;
 
 export const forSaleCopy = {
-  title: "Homes for sale",
-  body: "Beautiful custom built homes for sale in Corpus Christi, Rockport, and the Coastal Bend. All new construction with the finest materials.",
+  title: "For Sale",
+  body: "View homes for sale - new construction and specs from Ocean Glory Homes in Corpus Christi and the Coastal Bend.",
+  crossLinks: [
+    { href: "/lots", label: "Available lots for sale" },
+    { href: "/recently-sold", label: "Recently sold homes" },
+  ],
 } as const;
 
 export const recentlySoldCopy = {
-  title: "Recently sold",
-  body: "Click a recently sold property for details. Proof of craft, design, and homes families now call their own across the Coastal Bend.",
+  title: "Recently Sold",
+  body: "See recently sold Ocean Glory homes. Select a home for details.",
+} as const;
+
+export const lotsIndexCopy = {
+  title: "Available lots for sale",
+  body: "Browse available lots for a custom floor plan, or choose a community where we’re building. We also build on land you already own.",
 } as const;

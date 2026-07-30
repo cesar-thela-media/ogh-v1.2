@@ -19,6 +19,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/portfolio",
     "/reviews",
     "/community",
+    "/news",
+    "/privacy",
     "/es",
   ].map((path) => ({
     url: `${base}${path || "/"}`,
@@ -40,10 +42,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: now,
   }));
 
-  return [
-    ...staticRoutes,
-    ...homeRoutes,
-    ...lotRoutes,
-    ...neighborhoodRoutes,
-  ];
+  return [...staticRoutes, ...homeRoutes, ...lotRoutes, ...neighborhoodRoutes];
 }

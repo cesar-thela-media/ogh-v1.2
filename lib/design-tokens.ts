@@ -1,5 +1,5 @@
 /**
- * Ocean Glory Homes — Brand design tokens.
+ * Ocean Glory Homes brand design tokens.
  *
  * Single source of truth for the IA-extracted palette + two-font system.
  * Mirrored as CSS variables in app/globals.css :root.
@@ -22,8 +22,8 @@ export const brand = {
     ink: "#0E1116", // near-black body text
   },
   fonts: {
-    display: "var(--font-display)", // Manrope (headings)
-    body: "var(--font-body)", // Geist (body + UI)
+    display: "var(--font-display)", // Source Serif 4 Medium 500 + opsz display
+    body: "var(--font-body)", // Manrope Regular 400
   },
 } as const;
 

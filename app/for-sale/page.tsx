@@ -1,95 +1,68 @@
-import Link from "next/link";
-import { PageHero } from "@/components/ui/page-hero";
-import { PropertyCard } from "@/components/ui/property-card";
-import { CtaBand } from "@/components/ui/cta-band";
-import { getHomesByStatus } from "@/lib/content/homes";
+import FeaturedHomes from "@/components/site/featured-homes";
+import PageHeader from "@/components/site/page-header";
+import SiteCtaBand from "@/components/site/cta-band";
+import AssociationsStrip from "@/components/site/associations-strip";
 import { forSaleCopy, site } from "@/lib/content/site";
+import { getHomesByStatus } from "@/lib/content/homes";
+import Link from "next/link";
 
 export const metadata = {
   title: `For Sale | ${site.name}`,
   description: forSaleCopy.body,
 };
 
+/** product-listing inventory page */
 export default function ForSalePage() {
-  const available = getHomesByStatus("for-sale");
   const underContract = getHomesByStatus("under-contract");
 
   return (
-    <main className="bg-[var(--color-secondary)]">
-      <PageHero
-        eyebrow="New construction · Coastal Bend"
+    <>
+      <PageHeader
+        tone="navy"
+        eyebrow="New construction"
         title={forSaleCopy.title}
         body={forSaleCopy.body}
-        crumbs={[
-          { href: "/", label: "Home" },
-          { label: "For Sale" },
-        ]}
+        crumbs={[{ href: "/", label: "Home" }, { label: "For Sale" }]}
         actions={
           <>
-            <Link
-              href="/lots"
-              className="text-sm uppercase tracking-[0.22em] text-[var(--color-primary)] hover:text-[var(--color-accent)] border-b border-[var(--color-primary)]/30 pb-0.5"
+            <a
+              href={site.phoneHref}
+              className="rounded-full bg-background px-5 py-2.5 text-sm text-foreground"
             >
-              Available lots →
-            </Link>
-            <Link
-              href="/recently-sold"
-              className="text-sm uppercase tracking-[0.22em] text-[var(--color-primary)] hover:text-[var(--color-accent)] border-b border-[var(--color-primary)]/30 pb-0.5"
-            >
-              Recently sold →
-            </Link>
+              Call {site.phone}
+            </a>
+            {forSaleCopy.crossLinks.map((l) => (
+              <Link
+                key={l.href}
+                href={l.href}
+                className="rounded-full border border-primary-foreground/30 px-4 py-2 text-sm text-primary-foreground hover:bg-primary-foreground/10"
+              >
+                {l.label}
+              </Link>
+            ))}
           </>
         }
       />
-
-      <section className="mx-auto max-w-7xl px-6 lg:px-10 py-16 md:py-20">
-        <div className="flex items-end justify-between gap-4 mb-10">
-          <div>
-            <p className="text-xs uppercase tracking-[0.32em] text-[var(--color-accent)]">
-              Available now
-            </p>
-            <h2 className="mt-2 font-display text-3xl text-[var(--color-primary)]">
-              For sale
-            </h2>
-          </div>
-          <p className="text-sm text-[var(--color-driftwood)]">
-            {available.length} home{available.length === 1 ? "" : "s"}
-          </p>
-        </div>
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {available.map((home) => (
-            <PropertyCard key={home.slug} home={home} />
-          ))}
-        </div>
-      </section>
-
+      <FeaturedHomes
+        title="Available homes"
+        subtitle="For sale inventory"
+        status="for-sale"
+        limit={24}
+        seeAllHref="/homes"
+        seeAllLabel="All inventory"
+      />
       {underContract.length > 0 ? (
-        <section className="bg-[var(--color-sand-50)] py-16 md:py-20">
-          <div className="mx-auto max-w-7xl px-6 lg:px-10">
-            <div className="flex items-end justify-between gap-4 mb-10">
-              <div>
-                <p className="text-xs uppercase tracking-[0.32em] text-[var(--color-driftwood)]">
-                  Spoken for
-                </p>
-                <h2 className="mt-2 font-display text-3xl text-[var(--color-primary)]">
-                  Under contract
-                </h2>
-              </div>
-              <p className="text-sm text-[var(--color-driftwood)]">
-                {underContract.length} home
-                {underContract.length === 1 ? "" : "s"}
-              </p>
-            </div>
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {underContract.map((home) => (
-                <PropertyCard key={home.slug} home={home} compact />
-              ))}
-            </div>
-          </div>
-        </section>
+        <FeaturedHomes
+          title="Under contract"
+          subtitle="Spoken for, still worth a look"
+          status="under-contract"
+          limit={12}
+          seeAllHref="/homes"
+          seeAllLabel="All inventory"
+        />
       ) : null}
-
-      <CtaBand title="Ready to tour a home?" />
-    </main>
+      <AssociationsStrip />
+      <SiteCtaBand />
+    </>
   );
 }

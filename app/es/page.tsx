@@ -1,83 +1,103 @@
-import { PageHero } from "@/components/ui/page-hero";
+import type { Metadata } from "next";
+import PageHeader from "@/components/site/page-header";
+import SiteCtaBand from "@/components/site/cta-band";
+import AssociationsStrip from "@/components/site/associations-strip";
 import { ContactForm } from "@/components/ui/contact-form";
 import { esCopy, site } from "@/lib/content/site";
+import Link from "next/link";
 
-export const metadata = {
-  title: `Constructor de Casas | ${site.name}`,
-  description: esCopy.intro.slice(0, 160),
+export const metadata: Metadata = {
+  title: `Español | ${site.name}`,
+  description: esCopy.intro,
 };
 
-export default function SpanishHomePage() {
+/** Spanish page: feature cards + contact-04 style form panel */
+export default function EsPage() {
   return (
-    <main className="bg-[var(--color-secondary)]" lang="es">
-      <PageHero
-        eyebrow="Corpus Christi · Rockport · Portland"
+    <>
+      <PageHeader
+        tone="navy"
+        eyebrow="Español"
         title={esCopy.title}
         body={esCopy.intro}
-        crumbs={[
-          { href: "/", label: "Home" },
-          { label: "Español" },
-        ]}
+        crumbs={[{ href: "/", label: "Home" }, { label: "Español" }]}
         actions={
           <a
             href={site.phoneHref}
-            className="inline-flex items-center gap-3 bg-[var(--color-primary)] px-7 py-4 text-sm uppercase tracking-[0.22em] text-[var(--color-secondary)] hover:bg-[var(--color-ocean)] transition-colors"
+            className="rounded-full bg-background px-5 py-2.5 text-sm text-foreground"
           >
-            Llamar {site.phone}
+            {site.phone}
           </a>
         }
       />
 
-      <section className="mx-auto max-w-7xl px-6 lg:px-10 py-16 md:py-20">
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+      <section className="mx-auto max-w-7xl space-y-12 px-4 py-12 sm:px-8 lg:px-12">
+        <div className="grid gap-5 md:grid-cols-3">
           {[
             {
               title: esCopy.flexibilityTitle,
               body: esCopy.flexibilityBody,
-              tone: "bg-[var(--color-primary)] text-[var(--color-secondary)]",
             },
             {
               title: esCopy.qualityTitle,
               body: esCopy.qualityBody,
-              tone: "bg-[var(--color-sand-warm)] text-[var(--color-primary)]",
             },
             {
               title: esCopy.satisfactionTitle,
               body: esCopy.satisfactionBody,
-              tone: "bg-[var(--color-ocean)] text-[var(--color-secondary)]",
             },
-          ].map((card) => (
-            <article
-              key={card.title}
-              className={`${card.tone} p-8 min-h-[280px] flex flex-col`}
+          ].map((block) => (
+            <div
+              key={block.title}
+              className="rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-7"
             >
-              <h2 className="font-display text-2xl">{card.title}</h2>
-              <p className="mt-4 text-sm leading-relaxed opacity-85">
-                {card.body}
+              <h2 className="font-display text-xl text-primary">
+                {block.title}
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                {block.body}
               </p>
-            </article>
+            </div>
           ))}
+        </div>
+
+        <div className="grid overflow-hidden rounded-2xl border border-border lg:grid-cols-2">
+          <div className="bg-primary p-8 text-primary-foreground sm:p-10">
+            <h2 className="font-display text-2xl sm:text-3xl">
+              {esCopy.speakSpanish}
+            </h2>
+            <p className="mt-3 text-sm text-primary-foreground/80">
+              {esCopy.formIntro}
+            </p>
+            <a
+              href={site.phoneHref}
+              className="mt-6 inline-block font-display text-xl text-accent hover:text-primary-foreground"
+            >
+              {site.phone}
+            </a>
+            <div className="mt-4">
+              <Link
+                href="/contact"
+                className="text-sm text-primary-foreground/80 hover:text-primary-foreground"
+              >
+                English contact →
+              </Link>
+            </div>
+          </div>
+          <div className="bg-background p-8 sm:p-10">
+            <p className="mb-4 font-display text-xl text-foreground">
+              Enviar mensaje
+            </p>
+            <ContactForm labels={esCopy.fields} source="es" />
+          </div>
         </div>
       </section>
 
-      <section className="bg-[var(--color-sand-50)] py-16 md:py-20">
-        <div className="mx-auto max-w-7xl px-6 lg:px-10 grid grid-cols-1 gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <p className="text-xs uppercase tracking-[0.32em] text-[var(--color-accent)]">
-              {esCopy.speakSpanish}
-            </p>
-            <h2 className="mt-3 font-display text-3xl text-[var(--color-primary)]">
-              Esperamos saber de usted pronto
-            </h2>
-            <p className="mt-4 text-[var(--color-ink)]/75 leading-relaxed">
-              {esCopy.formIntro}
-            </p>
-          </div>
-          <div className="lg:col-span-6 lg:col-start-7">
-            <ContactForm labels={esCopy.fields} source="es-contact" />
-          </div>
-        </div>
-      </section>
-    </main>
+      <AssociationsStrip />
+      <SiteCtaBand
+        title="Llámenos hoy"
+        body="Constructores locales en Corpus Christi, Rockport y Portland."
+      />
+    </>
   );
 }

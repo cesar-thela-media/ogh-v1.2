@@ -1,6 +1,11 @@
-import { PageHero } from "@/components/ui/page-hero";
-import { CtaBand } from "@/components/ui/cta-band";
-import { reviews, reviewsPageCopy } from "@/lib/content/reviews";
+import PageHeader from "@/components/site/page-header";
+import SiteCtaBand from "@/components/site/cta-band";
+import { Card, CardContent } from "@/components/ui/card";
+import {
+  reviewInitials,
+  reviews,
+  reviewsPageCopy,
+} from "@/lib/content/reviews";
 import { site } from "@/lib/content/site";
 
 export const metadata = {
@@ -10,60 +15,66 @@ export const metadata = {
 
 export default function ReviewsPage() {
   return (
-    <main className="bg-[var(--color-secondary)]">
-      <PageHero
-        eyebrow="Homeowners · Coastal Bend"
+    <>
+      <PageHeader
+        tone="navy"
+        eyebrow="Google reviews"
         title={reviewsPageCopy.title}
         body={reviewsPageCopy.intro}
-        crumbs={[
-          { href: "/", label: "Home" },
-          { label: "Reviews" },
-        ]}
+        crumbs={[{ href: "/", label: "Home" }, { label: "Reviews" }]}
+        actions={
+          <a
+            href={site.phoneHref}
+            className="rounded-full bg-background px-5 py-2.5 text-sm text-foreground"
+          >
+            Call {site.phone}
+          </a>
+        }
       />
-
-      <section className="mx-auto max-w-7xl px-6 lg:px-10 py-16 md:py-20">
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          {reviews.map((r, i) => (
-            <article
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-8 lg:px-12">
+        <div className="grid gap-5 md:grid-cols-2">
+          {reviews.map((r) => (
+            <Card
               key={r.id}
-              className={`p-8 md:p-10 flex flex-col justify-between min-h-[280px] ${
-                i % 4 === 0
-                  ? "bg-[var(--color-primary)] text-[var(--color-secondary)]"
-                  : i % 4 === 1
-                    ? "bg-[var(--color-sand-50)] text-[var(--color-primary)] border border-[var(--color-driftwood)]/20"
-                    : i % 4 === 2
-                      ? "bg-[var(--color-sand-warm)] text-[var(--color-primary)]"
-                      : "bg-[var(--color-ocean)] text-[var(--color-secondary)]"
-              }`}
+              className="rounded-2xl border bg-card shadow-sm transition hover:shadow-md"
             >
-              {r.title ? (
-                <p
-                  className={`text-xs uppercase tracking-[0.28em] ${
-                    i % 4 === 0 || i % 4 === 3
-                      ? "text-[var(--color-accent)]"
-                      : "text-[var(--color-driftwood)]"
-                  }`}
-                >
-                  {r.title}
-                </p>
-              ) : null}
-              <blockquote className="mt-3 font-display text-lg md:text-xl leading-snug">
-                &ldquo;{r.quote}&rdquo;
-              </blockquote>
-              <footer className="mt-8 pt-4 border-t border-current/15">
-                <p className="text-sm font-medium">{r.name}</p>
-                {r.date ? (
-                  <p className="mt-1 text-xs uppercase tracking-[0.18em] opacity-60">
-                    {r.date}
-                  </p>
+              <CardContent className="flex h-full flex-col gap-4 p-6 sm:p-7">
+                {r.title ? (
+                  <p className="text-sm text-accent">{r.title}</p>
                 ) : null}
-              </footer>
-            </article>
+                <p className="text-base leading-relaxed text-foreground">
+                  “{r.quote}”
+                </p>
+                <div className="mt-auto flex items-center gap-3 border-t border-border pt-4">
+                  {r.avatar ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={r.avatar}
+                      alt={`${r.name} profile photo`}
+                      width={44}
+                      height={44}
+                      className="size-11 shrink-0 rounded-full object-cover ring-1 ring-border"
+                    />
+                  ) : (
+                    <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-primary text-sm text-primary-foreground ring-1 ring-border">
+                      {reviewInitials(r.name)}
+                    </span>
+                  )}
+                  <div className="min-w-0 text-sm">
+                    <p className="font-medium text-foreground">{r.name}</p>
+                    <p className="text-xs text-muted-foreground">
+                      {[r.source === "google" ? "Google review" : null, r.date]
+                        .filter(Boolean)
+                        .join(" · ")}
+                    </p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
           ))}
         </div>
       </section>
-
-      <CtaBand title="Ready to write your own story?" />
-    </main>
+      <SiteCtaBand />
+    </>
   );
 }

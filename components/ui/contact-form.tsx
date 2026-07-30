@@ -1,6 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 
 type Labels = {
   name: string;
@@ -21,13 +25,15 @@ const defaultLabels: Labels = {
 export function ContactForm({
   labels = defaultLabels,
   source = "contact",
+  formType = "contact",
 }: {
   labels?: Partial<Labels>;
   source?: string;
+  formType?: "contact" | "schedule" | "newsletter" | "tour";
 }) {
   const l = { ...defaultLabels, ...labels };
   const [status, setStatus] = useState<"idle" | "loading" | "ok" | "error">(
-    "idle"
+    "idle",
   );
   const [error, setError] = useState<string | null>(null);
 
@@ -42,6 +48,7 @@ export function ContactForm({
       phone: String(fd.get("phone") || ""),
       message: String(fd.get("message") || ""),
       source,
+      formType,
     };
     try {
       const res = await fetch("/api/submit", {
@@ -63,114 +70,96 @@ export function ContactForm({
     }
   }
 
-  const fieldClass =
-    "w-full border border-[var(--color-driftwood)]/30 bg-[var(--color-secondary)] px-4 py-3 text-[var(--color-ink)] placeholder:text-[var(--color-ink)]/40 focus:outline-none focus:border-[var(--color-accent)] transition-colors";
-
   if (status === "ok") {
     return (
-      <div className="rounded-sm border border-[var(--color-accent)]/40 bg-[var(--color-sand-50)] p-8">
-        <p className="font-display text-2xl text-[var(--color-primary)]">
-          Thank you — we received your message.
+      <div className="rounded-xl border border-border bg-secondary/50 p-6 sm:p-8">
+        <p className="font-display text-xl text-foreground sm:text-2xl">
+          Thank you. We received your message.
         </p>
-        <p className="mt-3 text-[var(--color-ink)]/75">
-          One of our representatives will be in touch shortly. Or call us now
-          at{" "}
-          <a
-            href="tel:+13617658888"
-            className="text-[var(--color-accent)] hover:underline"
-          >
+        <p className="mt-3 text-sm text-muted-foreground">
+          We&apos;ll be in touch shortly. Or call{" "}
+          <a href="tel:+13617658888" className="text-primary hover:underline">
             (361) 765-8888
           </a>
           .
         </p>
-        <button
+        <Button
           type="button"
+          variant="ghost"
+          className="mt-6 px-0"
           onClick={() => setStatus("idle")}
-          className="mt-6 text-sm uppercase tracking-[0.22em] text-[var(--color-primary)] hover:text-[var(--color-accent)]"
         >
           Send another message
-        </button>
+        </Button>
       </div>
     );
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-5" noValidate>
-      <div>
-        <label
-          htmlFor="name"
-          className="block text-xs uppercase tracking-[0.22em] text-[var(--color-driftwood)] mb-2"
-        >
+    <form onSubmit={onSubmit} className="flex w-full flex-col gap-4" noValidate>
+      <div className="flex flex-col gap-1.5">
+        <Label htmlFor="name" className="text-sm font-normal">
           {l.name}
-        </label>
-        <input
+        </Label>
+        <Input
           id="name"
           name="name"
           type="text"
           required
           autoComplete="name"
-          className={fieldClass}
+          className="h-10 shadow-xs"
         />
       </div>
-      <div>
-        <label
-          htmlFor="email"
-          className="block text-xs uppercase tracking-[0.22em] text-[var(--color-driftwood)] mb-2"
-        >
+      <div className="flex flex-col gap-1.5">
+        <Label htmlFor="email" className="text-sm font-normal">
           {l.email}
-        </label>
-        <input
+        </Label>
+        <Input
           id="email"
           name="email"
           type="email"
           required
           autoComplete="email"
-          className={fieldClass}
+          className="h-10 shadow-xs"
         />
       </div>
-      <div>
-        <label
-          htmlFor="phone"
-          className="block text-xs uppercase tracking-[0.22em] text-[var(--color-driftwood)] mb-2"
-        >
+      <div className="flex flex-col gap-1.5">
+        <Label htmlFor="phone" className="text-sm font-normal">
           {l.phone}
-        </label>
-        <input
+        </Label>
+        <Input
           id="phone"
           name="phone"
           type="tel"
           autoComplete="tel"
-          className={fieldClass}
+          inputMode="tel"
+          className="h-10 shadow-xs"
         />
       </div>
-      <div>
-        <label
-          htmlFor="message"
-          className="block text-xs uppercase tracking-[0.22em] text-[var(--color-driftwood)] mb-2"
-        >
+      <div className="flex flex-col gap-1.5">
+        <Label htmlFor="message" className="text-sm font-normal">
           {l.message}
-        </label>
-        <textarea
+        </Label>
+        <Textarea
           id="message"
           name="message"
           required
           rows={5}
-          className={`${fieldClass} resize-y min-h-[120px]`}
+          className="min-h-[120px] resize-y shadow-xs"
         />
       </div>
       {error ? (
-        <p className="text-sm text-red-800" role="alert">
+        <p className="text-sm text-destructive" role="alert">
           {error}
         </p>
       ) : null}
-      <button
+      <Button
         type="submit"
         disabled={status === "loading"}
-        className="inline-flex items-center gap-3 bg-[var(--color-primary)] px-7 py-4 text-sm uppercase tracking-[0.22em] text-[var(--color-secondary)] hover:bg-[var(--color-ocean)] transition-colors disabled:opacity-60"
+        className="mt-1 h-auto w-fit rounded-lg px-5 py-2.5"
       >
         {status === "loading" ? "Sending…" : l.submit}
-        <span aria-hidden="true">→</span>
-      </button>
+      </Button>
     </form>
   );
 }

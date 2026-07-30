@@ -1,6 +1,5 @@
 /**
- * Lot / community pages derived from oceangloryhomes.com
- * /lots-for-sale-corpus-christi/ and community detail URLs.
+ * Lot / community pages. Facts from oceangloryhomes.com, copy compressed.
  */
 
 export type LotCommunity = {
@@ -10,8 +9,9 @@ export type LotCommunity = {
   location: string;
   tagline: string;
   description: string;
+  extended?: string;
   highlights: string[];
-  /** Maps from live site paths for reference */
+  notes?: string[];
   livePath: string;
   tone: "navy" | "sand" | "ocean" | "driftwood";
   featured?: boolean;
@@ -25,30 +25,39 @@ export const lots: LotCommunity[] = [
     location: "Rockport, TX",
     tagline: "Residential lots available",
     description:
-      "Large lots are now available at the prestigious Rockport Country Club, offering the chance to design a custom floor plan and create your dream home. Imagine waking up in a home tailored to your taste, nestled in a luxurious beachside community.",
+      "Large lots at Rockport Country Club for a custom floor plan in a beachside community.",
+    extended:
+      "Rockport ranks among the nation’s top coastal towns. Club amenities include golf, tennis, fitness, pool, and dining. Red lots: sold. Blue: under construction / for sale. Green: open for custom plans.",
     highlights: [
       "Large residential lots",
       "Design a custom floor plan",
-      "Prestigious beachside community",
-      "Golf and club amenities nearby",
+      "Golf, tennis, fitness, pool",
+      "Beachside Rockport lifestyle",
     ],
+    notes: ["Example: 218 Marion, 14,666 sqft"],
     livePath: "/rockport-country-club/",
     tone: "navy",
     featured: true,
   },
   {
     slug: "daniels-forest",
-    name: "Rockport Country Club — Daniel's Forest",
+    name: "Rockport Country Club: Daniel's Forest",
     shortName: "Daniel's Forest",
     location: "Rockport, TX",
-    tagline: "Residential lots available · Inside Rockport Country Club",
+    tagline: "Residential lots · Inside Rockport Country Club",
     description:
-      "Daniel's Forest is a hidden gem in the heart of Rockport Country Club, offering stunning views of the golf course. This new subdivision features 20 homes on a quiet street ending in a peaceful cul-de-sac, ensuring privacy and a sense of community. Homes will showcase diverse interior and exterior styles.",
+      "20 homesites on a quiet cul-de-sac with golf course views inside Rockport Country Club.",
+    extended:
+      "Limited specs available. Blue lots are under construction and for sale.",
     highlights: [
       "20 homesites",
-      "Quiet cul-de-sac street",
+      "Quiet cul-de-sac",
       "Golf course views",
-      "Diverse interior and exterior styles",
+      "Diverse styles",
+    ],
+    notes: [
+      "Lot sizes ~8,000-9,000+ sqft (Forest Hills)",
+      "Includes 116-134 Forest Hills corridor",
     ],
     livePath: "/daniels-forest/",
     tone: "sand",
@@ -59,33 +68,39 @@ export const lots: LotCommunity[] = [
     name: "Southwind Harbor",
     shortName: "Southwind Harbor",
     location: "Rockport, TX",
-    tagline: "Residential lots available · Canal living",
+    tagline: "Residential lots · Canal living",
     description:
-      "Nestled in a desirable subdivision, this area boasts stunning canal lots. You can either design a custom floor plan to create the home you've always envisioned or buy a beautiful spec home that's currently under construction! Experience some of the most breathtaking sunset and waterfront views in Rockport along Cape Velero Street.",
+      "Canal lots on Cape Velero. Design a custom plan or buy a spec under construction with strong sunset and water views.",
+    extended:
+      "Fishing, kayaking, birding, and a community boat ramp. Specs with large garages for boat or RV. Red = sold; blue = for sale / under construction; green = custom.",
     highlights: [
       "Canal lots",
-      "Custom floor plan or spec home",
-      "Cape Velero waterfront views",
-      "Breathtaking Rockport sunsets",
+      "Custom or spec options",
+      "Community boat ramp",
+      "Cape Velero sunsets",
     ],
+    notes: ["Sample sites ~21,780 sqft: Tradewinds, Westpointe, Cape Velero"],
     livePath: "/southwind_harbor/",
     tone: "ocean",
     featured: true,
   },
   {
     slug: "daryas-estates",
-    name: "Southwind Harbor — Darya's Estate",
+    name: "Southwind Harbor: Darya's Estate",
     shortName: "Darya's Estate",
     location: "Rockport, TX",
-    tagline: "Residential lots available · Inside Southwind Harbor",
+    tagline: "Residential lots · Inside Southwind Harbor",
     description:
-      "Darya's Estates is located inside Southwind Harbor on Cape Velero Street. This community offers enchanting water views overlooking a pond. Imagine designing your perfect home with a custom floor plan or choosing a gorgeous spec home that's already underway. Picture yourself enjoying some of the most beautiful sunsets Rockport has to offer.",
+      "On Cape Velero inside Southwind Harbor, with pond and water views. Custom plan or a spec already underway.",
+    extended:
+      "Ideal for fishing and water time. Blue lots for sale / under construction; green lots open for custom plans.",
     highlights: [
       "On Cape Velero Street",
       "Pond and water views",
       "Custom or spec options",
       "Signature Rockport sunsets",
     ],
+    notes: ["Sample Cape Velero lots ~22,000-28,000 sqft"],
     livePath: "/daryas-estates/",
     tone: "driftwood",
   },
@@ -94,15 +109,17 @@ export const lots: LotCommunity[] = [
     name: "Harbor Oaks",
     shortName: "Harbor Oaks",
     location: "Rockport, TX",
-    tagline: "Residential lots available · Heart of Rockport",
+    tagline: "Residential lots · Heart of Rockport",
     description:
-      "Large lots are now available in the Harbor Oaks subdivision, right in the heart of Rockport! Imagine designing a custom floor plan to bring to life the dream home you've always envisioned. Not only will you have the chance to create a home that perfectly suits your needs, but you'll also enjoy the convenience of being centrally located. With easy access to local stores, you can enjoy the charm and amenities that Rockport has to offer.",
+      "Large lots in central Rockport. Custom floor plans near local stores and amenities.",
+    extended: "Green lots open for custom floor plans.",
     highlights: [
       "Large lots",
-      "Central Rockport location",
-      "Custom floor plans welcome",
-      "Easy access to local stores and amenities",
+      "Central Rockport",
+      "Custom floor plans",
+      "Near local stores & amenities",
     ],
+    notes: ["1810 Baywood, 32,516 sqft", "1817 Baywood, 24,711 sqft"],
     livePath: "/harbor-oaks/",
     tone: "sand",
   },
